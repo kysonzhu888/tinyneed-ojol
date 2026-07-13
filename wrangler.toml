@@ -1,0 +1,12 @@
+name = "tinyneed-ojol"
+pages_build_output_dir = ".deploy"
+compatibility_date = "2026-07-01"
+
+[vars]
+COMMENT_SITE_NAME = "Kalkulator Pendapatan Ojol"
+COMMENT_PAGE_PATH = "/"
+
+[[d1_databases]]
+binding = "COMMENTS_DB"
+database_name = "tinyneed-ojol-comments"
+database_id = "10fa2451-5533-42fe-91e5-e1a2496a0399"

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kalkulator Pendapatan Ojol - TinyNeed</title>
+    <meta name="description" content="Hitung pendapatan bersih ojol, komisi aplikasi, biaya bensin, dan penghasilan per jam. Gratis, cepat, tanpa login.">
+    <meta property="og:title" content="Kalkulator Pendapatan Ojol">
+    <meta property="og:description" content="Cek komisi aplikasi dan pendapatan bersih harian driver ojol.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ojol.tinyneed.com/">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="google-adsense-account" content="ca-pub-7896672979027584">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7896672979027584" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="https://tinyneed.com/" aria-label="TinyNeed home">
+        <span class="brand-mark">Tn</span>
+        <span>TinyNeed</span>
+      </a>
+      <nav class="topnav" aria-label="Site links">
+        <a href="https://tinyneed.com/">All tools</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Untuk driver Gojek, Grab, Maxim, dan ojol lain</p>
+          <h1>Kalkulator Pendapatan Ojol</h1>
+          <p class="hero-text">Hitung uang bersih hari ini dan cek komisi aplikasi. Batas 8% mulai 1 Juli 2026 berlaku untuk layanan penumpang roda dua Gojek dan Grab; delivery dan platform lain dapat memakai aturan berbeda.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="phone-card">
+            <div class="map-strip"></div>
+            <div class="ride-row"><span></span><strong>Rp 250.000</strong></div>
+            <div class="ride-row muted"><span></span><strong>8.0%</strong></div>
+            <div class="route-line"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-grid">
+        <form class="calculator" id="calculator" autocomplete="off">
+          <div class="section-title">
+            <h2>Masukkan angka hari ini</h2>
+            <button class="ghost-button" type="button" id="resetButton">Reset</button>
+          </div>
+
+          <div class="field-row">
+            <label>
+              Platform
+              <select id="platform" name="platform">
+                <option value="Gojek">Gojek</option>
+                <option value="Grab">Grab</option>
+                <option value="Maxim">Maxim</option>
+                <option value="ShopeeFood">ShopeeFood</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </label>
+            <label>
+              Tanggal
+              <input id="date" name="date" type="date">
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label>
+              Pendapatan kotor
+              <div class="money-input">
+                <span>Rp</span>
+                <input id="gross" name="gross" inputmode="numeric" type="text" value="250000">
+              </div>
+            </label>
+            <label>
+              Potongan aplikasi
+              <div class="money-input">
+                <span>Rp</span>
+                <input id="commission" name="commission" inputmode="numeric" type="text" value="20000">
+              </div>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label>
+              Jumlah order
+              <input id="orders" name="orders" inputmode="decimal" type="number" min="0" step="1" value="18">
+            </label>
+            <label>
+              Jam kerja
+              <input id="hours" name="hours" inputmode="decimal" type="number" min="0" step="0.5" value="8">
+            </label>
+          </div>
+
+          <div class="costs">
+            <h3>Biaya harian</h3>
+            <div class="field-row">
+              <label>
+                Bensin
+                <div class="money-input">
+                  <span>Rp</span>
+                  <input id="fuel" name="fuel" inputmode="numeric" type="text" value="35000">
+                </div>
+              </label>
+              <label>
+                Parkir / tol
+                <div class="money-input">
+                  <span>Rp</span>
+                  <input id="parking" name="parking" inputmode="numeric" type="text" value="5000">
+                </div>
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                Paket data
+                <div class="money-input">
+                  <span>Rp</span>
+                  <input id="dataCost" name="dataCost" inputmode="numeric" type="text" value="5000">
+                </div>
+              </label>
+              <label>
+                Servis motor
+                <div class="money-input">
+                  <span>Rp</span>
+                  <input id="maintenance" name="maintenance" inputmode="numeric" type="text" value="10000">
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button class="primary-button" type="button" id="saveButton">Simpan catatan hari ini</button>
+        </form>
+
+        <aside class="results" aria-live="polite">
+          <div class="section-title">
+            <h2>Hasil cepat</h2>
+            <span class="status-pill" id="statusPill">Sesuai batas</span>
+          </div>
+
+          <div class="big-number">
+            <span>Pendapatan bersih</span>
+            <strong id="netIncome">Rp 175.000</strong>
+          </div>
+
+          <div class="metric-list">
+            <div>
+              <span>Komisi aktual</span>
+              <strong id="commissionRate">8,0%</strong>
+            </div>
+            <div>
+              <span>Penghasilan per jam</span>
+              <strong id="hourlyIncome">Rp 21.875</strong>
+            </div>
+            <div>
+              <span>Rata-rata per order</span>
+              <strong id="perOrder">Rp 9.722</strong>
+            </div>
+            <div>
+              <span>Total biaya</span>
+              <strong id="totalCost">Rp 55.000</strong>
+            </div>
+          </div>
+
+          <div class="insight" id="insightBox">Komisi aktual 8% sesuai batas layanan penumpang roda dua Gojek dan Grab. Tetap cocokkan dengan rincian order di aplikasi.</div>
+
+          <div class="share-row">
+            <button class="secondary-button" type="button" id="copySummary">Salin ringkasan</button>
+            <a class="whatsapp-button" id="whatsappShare" href="#" rel="noopener">Share WhatsApp</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="history-section">
+        <div class="section-title">
+          <h2>Catatan terakhir</h2>
+          <button class="ghost-button" type="button" id="clearHistory">Hapus</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="empty-state">Belum ada catatan tersimpan.</p>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Cara membaca hasil</h2>
+        <div class="guide-grid">
+          <article>
+            <strong>Komisi aktual</strong>
+            <p>Potongan aplikasi dibagi pendapatan kotor. Untuk layanan penumpang roda dua Gojek dan Grab, batas 8% berlaku mulai 1 Juli 2026. Delivery dan platform lain dapat berbeda.</p>
+          </article>
+          <article>
+            <strong>Pendapatan bersih</strong>
+            <p>Uang yang benar-benar tersisa setelah potongan aplikasi, bensin, parkir, paket data, dan estimasi servis motor.</p>
+          </article>
+          <article>
+            <strong>Per jam</strong>
+            <p>Angka ini membantu membandingkan hari ramai dan sepi, atau memilih platform yang lebih menguntungkan.</p>
+          </article>
+        </div>
+        <p>Terakhir diperiksa: 13 Juli 2026. Sumber: <a href="https://jdih.dpr.go.id/berita/detail/id/66332/t/Tindaklanjuti%2BPerpres%2C%2BDPR%2BRI%2BUmumkan%2BKomisi%2BOjol%2BJadi%2B8%2BPersen%2Bper%2B1%2BJuli%2B2026" rel="noopener">Sekretariat Jenderal DPR RI</a>. Selalu cocokkan hasil dengan rincian order di aplikasi.</p>
+      </section>
+
+      <section class="comment-section" id="comments" data-comment-section data-page-slug="home">
+        <div class="comment-head">
+          <div>
+            <p class="eyebrow">Masukan</p>
+            <h2>Komentar pembaca</h2>
+          </div>
+          <span data-comment-count>Memuat komentar</span>
+        </div>
+        <form class="comment-form" data-comment-form>
+          <div class="comment-hp" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;left:-9999px;top:-9999px;">
+            <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <label>
+            <span>Nama</span>
+            <input name="name" type="text" maxlength="40" placeholder="Driver" autocomplete="name">
+          </label>
+          <label>
+            <span>Komentar</span>
+            <textarea name="comment" maxlength="600" rows="3" placeholder="Bagikan koreksi angka, biaya yang kurang, atau ide fitur..." required></textarea>
+          </label>
+          <div class="comment-actions">
+            <p class="comment-status" data-comment-status role="status"></p>
+            <button type="submit" data-comment-submit>Kirim</button>
+          </div>
+        </form>
+        <div class="comment-list" data-comment-list></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>TinyNeed</span>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>
